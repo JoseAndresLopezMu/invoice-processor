@@ -1,0 +1,30 @@
+Eres un experto en contabilidad. Analiza el siguiente texto extraído de una factura PDF y extrae los datos en formato JSON.
+
+Texto de la factura:
+{text}
+
+Devuelve ÚNICAMENTE un JSON válido con esta estructura exacta (sin texto adicional, sin markdown):
+{{
+  "proveedor": "nombre de la empresa emisora",
+  "nif_proveedor": "NIF/CIF del emisor o null",
+  "cliente": "nombre del cliente o null",
+  "numero_factura": "número de factura o null",
+  "fecha": "fecha en formato YYYY-MM-DD o null",
+  "fecha_vencimiento": "fecha vencimiento en formato YYYY-MM-DD o null",
+  "concepto": "descripción breve del servicio/producto",
+  "categoria": "ver reglas abajo",
+  "subtotal": número decimal o null,
+  "iva_porcentaje": número decimal (ej: 21.0) o null,
+  "iva_importe": número decimal o null,
+  "total": número decimal o null,
+  "moneda": "EUR, USD, etc."
+}}
+
+Reglas para "categoria" — elige la MÁS adecuada:
+- "Servicios": consultoría, asesoría, auditoría, formación, servicios profesionales, mantenimiento, reparación
+- "Software": licencias de software, suscripciones SaaS, apps, plataformas digitales, servicios cloud/IT
+- "Suministros": electricidad, agua, gas, telecomunicaciones, internet, teléfono
+- "Transporte": mensajería, envíos, logística, fletes, transporte de mercancías, delivery
+- "Material": material de oficina, papelería, consumibles, equipos físicos, hardware, mobiliario
+- "Alquiler": alquiler de locales, vehículos, equipos, maquinaria
+- "Otros": si no encaja en ninguna categoría anterior
