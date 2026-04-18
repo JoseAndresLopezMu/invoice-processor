@@ -4,11 +4,7 @@ __pycache__/
 *.pyo
 .venv/
 venv/
-env/
-chroma_db/
-*.egg-info/
-.cache/
+.claude/
+CLAUDE.md
 documents/
 /tmp/
-.DS_Store
-Thumbs.db

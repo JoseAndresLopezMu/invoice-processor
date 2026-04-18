@@ -108,14 +108,14 @@ def make_invoice(
 
     def total_row(label, value, bold=False):
         pdf.set_font("Helvetica", "B" if bold else "", 10)
-        pdf.cell(130, 6, "", ln=False)
-        pdf.cell(30, 6, label, ln=False, align="R")
-        pdf.cell(10, 6, f"{value:.2f} EUR", ln=True, align="R")
+        pdf.cell(95, 6, "", ln=False)
+        pdf.cell(40, 6, label, ln=False, align="R")
+        pdf.cell(35, 6, f"{value:.2f} EUR", ln=True, align="R")
 
     total_row("Subtotal:", subtotal)
     total_row(f"IVA ({iva_pct:.0f}%):", iva_importe)
     pdf.set_line_width(0.4)
-    pdf.line(130, pdf.get_y(), 190, pdf.get_y())
+    pdf.line(135, pdf.get_y(), 190, pdf.get_y())
     total_row("TOTAL:", total, bold=True)
 
     pdf.ln(10)
